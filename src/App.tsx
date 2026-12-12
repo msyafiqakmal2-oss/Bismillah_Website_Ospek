@@ -6,6 +6,7 @@ import { ParticleMode } from './data/wustqoData';
 import { ParticleCanvas } from './components/ParticleCanvas';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { FacultyHeroSection } from './components/FacultyHeroSection';
 import { PhilosophySection } from './components/PhilosophySection';
 import { PillarPeelStack } from './components/PillarPeelStack';
 import { DealerCardStack } from './components/DealerCardStack';
@@ -224,15 +225,28 @@ export const App: React.FC = () => {
       </aside>
 
       <main>
-        <div id="home"><HeroSection onOpenLightbox={handleOpenLightbox} /></div>
-        <div id="tentang"><PhilosophySection onOpenLightbox={handleOpenLightbox} /></div>
-        <div id="jurusan"><PillarPeelStack onOpenLightbox={handleOpenLightbox} /></div>
-        <div id="timeline"><DealerCardStack onOpenLightbox={handleOpenLightbox} /></div>
-        <div id="informasi"><BrandIdentitySection onOpenLightbox={handleOpenLightbox} /></div>
-        {/* Tambahkan id="pembayaran" dan id="kontak" pada section pembayaran & footer/kontak kamu */}
+        <div id="home">
+          <HeroSection onOpenLightbox={handleOpenLightbox} />
+        </div>
+
+        {/* Bagian Jurusan / 8 Fakultas (Hero Selector Mengambang) */}
+        <FacultyHeroSection />
+
+        <div id="tentang">
+          <PhilosophySection onOpenLightbox={handleOpenLightbox} />
+        </div>
+        <div id="timeline">
+          <PillarPeelStack onOpenLightbox={handleOpenLightbox} />
+        </div>
+        <div id="informasi">
+          <DealerCardStack onOpenLightbox={handleOpenLightbox} />
+        </div>
+        <div id="pembayaran">
+          <BrandIdentitySection onOpenLightbox={handleOpenLightbox} />
+        </div>
       </main>
 
-      <footer className="footer">
+      <footer id="kontak" className="footer">
         <div className="footer-top-bar">
           <span>unida.gontor.ac.id</span>
           <span className="fountain-motto">The Fountain of Wisdom</span>
