@@ -224,11 +224,12 @@ export const App: React.FC = () => {
       </aside>
 
       <main>
-        <HeroSection onOpenLightbox={handleOpenLightbox} />
-        <PhilosophySection onOpenLightbox={handleOpenLightbox} />
-        <PillarPeelStack onOpenLightbox={handleOpenLightbox} />
-        <DealerCardStack onOpenLightbox={handleOpenLightbox} />
-        <BrandIdentitySection onOpenLightbox={handleOpenLightbox} />
+        <div id="home"><HeroSection onOpenLightbox={handleOpenLightbox} /></div>
+        <div id="tentang"><PhilosophySection onOpenLightbox={handleOpenLightbox} /></div>
+        <div id="jurusan"><PillarPeelStack onOpenLightbox={handleOpenLightbox} /></div>
+        <div id="timeline"><DealerCardStack onOpenLightbox={handleOpenLightbox} /></div>
+        <div id="informasi"><BrandIdentitySection onOpenLightbox={handleOpenLightbox} /></div>
+        {/* Tambahkan id="pembayaran" dan id="kontak" pada section pembayaran & footer/kontak kamu */}
       </main>
 
       <footer className="footer">
