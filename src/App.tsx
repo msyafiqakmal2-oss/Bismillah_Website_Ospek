@@ -1,103 +1,40 @@
 import React, { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Layers, Leaf, Sparkles, Compass, Network } from 'lucide-react';
 import { ParticleMode } from './data/wustqoData';
 import { ParticleCanvas } from './components/ParticleCanvas';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { FacultyHeroSection } from './components/FacultyHeroSection';
 import { PhilosophySection } from './components/PhilosophySection';
 import { PillarPeelStack } from './components/PillarPeelStack';
 import { DealerCardStack } from './components/DealerCardStack';
 import { BrandIdentitySection } from './components/BrandIdentitySection';
 import { LightboxModal } from './components/LightboxModal';
+import { JurusanPage } from './pages/JurusanPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PARTICLE_OPTIONS: { mode: ParticleMode; label: string; icon: React.ReactNode }[] = [
-  {
-    mode: 'mixed',
-    label: 'Semua',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
-      </svg>
-    ),
-  },
-  {
-    mode: 'leaves' as ParticleMode,
-    label: 'Daun',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-      </svg>
-    ),
-  },
-  {
-    mode: 'sparkles' as ParticleMode,
-    label: 'Cahaya',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
-      </svg>
-    ),
-  },
-  {
-    mode: 'ornaments' as ParticleMode,
-    label: 'Ornamen',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 8a4 4 0 1 0 4 4" />
-      </svg>
-    ),
-  },
-  {
-    mode: 'network' as ParticleMode,
-    label: 'Jaring',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="9" y="2" width="6" height="6" rx="1" />
-        <rect x="16" y="16" width="6" height="6" rx="1" />
-        <rect x="2" y="16" width="6" height="6" rx="1" />
-        <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
-        <path d="M12 12V8" />
-      </svg>
-    ),
-  },
+const PARTICLE_OPTIONS: {
+  mode: ParticleMode;
+  label: string;
+  icon: React.ReactNode;
+}[] = [
+  { mode: 'mixed', label: 'Semua', icon: <Layers size={16} /> },
+  { mode: 'leaves', label: 'Daun', icon: <Leaf size={16} /> },
+  { mode: 'embers', label: 'Cahaya', icon: <Sparkles size={16} /> },
+  { mode: 'geo', label: 'Ornamen', icon: <Compass size={16} /> },
+  { mode: 'constellation', label: 'Jaring', icon: <Network size={16} /> },
 ];
 
-export const App: React.FC = () => {
+const HomePage: React.FC = () => {
   const [particleMode, setParticleMode] = useState<ParticleMode>('mixed');
   const [lightboxData, setLightboxData] = useState<{
     src: string | null;
     title: string;
   }>({ src: null, title: '' });
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tickerFn = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(tickerFn);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tickerFn);
-      lenis.destroy();
-    };
-  }, []);
 
   const handleOpenLightbox = (src: string, title: string) => {
     setLightboxData({ src, title });
@@ -200,10 +137,26 @@ export const App: React.FC = () => {
 
       <aside className="wustqo-effect-dock" aria-label="Pengaturan Efek Latar">
         <div className="wustqo-dock-trigger" title="Arahkan kursor untuk ubah efek">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />
           </svg>
-          <span style={{ fontSize: '10px', fontWeight: 700, writingMode: 'vertical-rl', letterSpacing: '0.08em' }}>
+          <span
+            style={{
+              fontSize: '10px',
+              fontWeight: 700,
+              writingMode: 'vertical-rl',
+              letterSpacing: '0.08em',
+            }}
+          >
             EFEK
           </span>
         </div>
@@ -228,9 +181,6 @@ export const App: React.FC = () => {
         <div id="home">
           <HeroSection onOpenLightbox={handleOpenLightbox} />
         </div>
-
-        {/* Bagian Jurusan / 8 Fakultas (Hero Selector Mengambang) */}
-        <FacultyHeroSection />
 
         <div id="tentang">
           <PhilosophySection onOpenLightbox={handleOpenLightbox} />
@@ -269,6 +219,38 @@ export const App: React.FC = () => {
         onClose={handleCloseLightbox}
       />
     </div>
+  );
+};
+
+export const App: React.FC = () => {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tickerFn = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(tickerFn);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tickerFn);
+      lenis.destroy();
+    };
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/jurusan" element={<JurusanPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
 

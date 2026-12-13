@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ParticleMode } from '../data/wustqoData';
 
 interface NavbarProps {
@@ -6,26 +7,58 @@ interface NavbarProps {
   onChangeMode?: (mode: ParticleMode) => void;
 }
 
-const NAV_ITEMS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Jurusan', href: '#jurusan' },
-  { label: 'Timeline', href: '#timeline' },
-  { label: 'Informasi', href: '#informasi' },
-  { label: 'Kontak', href: '#kontak' },
-  { label: 'Pembayaran', href: '#pembayaran' },
-  { label: 'Tentang', href: '#tentang' },
+interface NavItem {
+  label: string;
+  to: string;
+  sectionId?: string;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', to: '/', sectionId: 'home' },
+  { label: 'Jurusan', to: '/jurusan' },
+  { label: 'Timeline', to: '/#timeline', sectionId: 'timeline' },
+  { label: 'Informasi', to: '/#informasi', sectionId: 'informasi' },
+  { label: 'Kontak', to: '/#kontak', sectionId: 'kontak' },
+  { label: 'Pembayaran', to: '/#pembayaran', sectionId: 'pembayaran' },
+  { label: 'Tentang', to: '/#tentang', sectionId: 'tentang' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = () => {
-  const [activeHref, setActiveHref] = useState('#home');
+  const location = useLocation();
+  const [activeKey, setActiveKey] = useState<string>('/');
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setActiveHref(href);
-    const targetId = href.replace('#', '');
-    const targetEl = document.getElementById(targetId);
-    if (targetEl) {
-      e.preventDefault();
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Sinkronkan status aktif dengan URL atau hash saat ini
+  useEffect(() => {
+    if (location.pathname === '/jurusan') {
+      setActiveKey('/jurusan');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (location.hash) {
+      setActiveKey(`/${location.hash}`);
+      const targetEl = document.getElementById(location.hash.replace('#', ''));
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      }
+    } else {
+      setActiveKey('/');
+    }
+  }, [location]);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: NavItem
+  ) => {
+    setActiveKey(item.to);
+
+    // Jika sedang di halaman utama ('/') dan item punya target section di halaman yang sama
+    if (location.pathname === '/' && item.sectionId) {
+      const targetEl = document.getElementById(item.sectionId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.pushState(null, '', item.to);
+      }
     }
   };
 
@@ -166,28 +199,28 @@ export const Navbar: React.FC<NavbarProps> = () => {
       <header className="wustqo-navbar">
         <div className="wustqo-nav-inner">
           {/* Kiri: Brand Wustqo */}
-          <a
-            href="#home"
-            onClick={(e) => handleSmoothScroll(e, '#home')}
+          <Link
+            to="/"
+            onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
             className="wustqo-brand"
           >
             <span className="wustqo-brand-arabic">الْوُثْقَى</span>
             <span className="wustqo-brand-divider" />
             <span className="wustqo-brand-title">WUSTQO &apos;27</span>
-          </a>
+          </Link>
 
           {/* Tengah: Menu Navigasi Terpusat */}
           <nav className="wustqo-nav-center" aria-label="Navigasi Utama">
             <div className="wustqo-nav-pill-box">
               {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleSmoothScroll(e, item.href)}
-                  className={`wustqo-nav-link ${activeHref === item.href ? 'active' : ''}`}
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  onClick={(e) => handleNavClick(e, item)}
+                  className={`wustqo-nav-link ${activeKey === item.to ? 'active' : ''}`}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </div>
           </nav>
@@ -201,3 +234,5 @@ export const Navbar: React.FC<NavbarProps> = () => {
     </>
   );
 };
+
+export default Navbar;
