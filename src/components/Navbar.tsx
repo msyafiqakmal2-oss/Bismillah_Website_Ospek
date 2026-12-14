@@ -18,19 +18,19 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Jurusan', to: '/jurusan' },
   { label: 'Timeline', to: '/#timeline', sectionId: 'timeline' },
   { label: 'Informasi', to: '/#informasi', sectionId: 'informasi' },
-  { label: 'Kontak', to: '/#kontak', sectionId: 'kontak' },
+  { label: 'Kontak', to: '/kontak' },
   { label: 'Pembayaran', to: '/#pembayaran', sectionId: 'pembayaran' },
   { label: 'Tentang', to: '/#tentang', sectionId: 'tentang' },
 ];
-
 export const Navbar: React.FC<NavbarProps> = () => {
   const location = useLocation();
   const [activeKey, setActiveKey] = useState<string>('/');
 
   // Sinkronkan status aktif dengan URL atau hash saat ini
+  // Sinkronkan status aktif dengan URL atau hash saat ini
   useEffect(() => {
-    if (location.pathname === '/jurusan') {
-      setActiveKey('/jurusan');
+    if (location.pathname === '/jurusan' || location.pathname === '/kontak') {
+      setActiveKey(location.pathname);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (location.hash) {
       setActiveKey(`/${location.hash}`);

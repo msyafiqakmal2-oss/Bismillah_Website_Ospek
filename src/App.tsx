@@ -14,6 +14,8 @@ import { DealerCardStack } from './components/DealerCardStack';
 import { BrandIdentitySection } from './components/BrandIdentitySection';
 import { LightboxModal } from './components/LightboxModal';
 import { JurusanPage } from './pages/JurusanPage';
+import { KontakPage } from './pages/KontakPage';
+import { KeyholeIntro } from './components/KeyholeIntro';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -246,9 +248,11 @@ export const App: React.FC = () => {
 
   return (
     <BrowserRouter>
+      <KeyholeIntro />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/jurusan" element={<JurusanPage />} />
+        <Route path="/kontak" element={<KontakPage />} />
       </Routes>
     </BrowserRouter>
   );
