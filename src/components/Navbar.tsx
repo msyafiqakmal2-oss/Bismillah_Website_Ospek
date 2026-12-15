@@ -17,9 +17,9 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Home', to: '/', sectionId: 'home' },
   { label: 'Jurusan', to: '/jurusan' },
   { label: 'Timeline', to: '/#timeline', sectionId: 'timeline' },
-  { label: 'Informasi', to: '/#informasi', sectionId: 'informasi' },
+  { label: 'Informasi', to: '/informasi' },
   { label: 'Kontak', to: '/kontak' },
-  { label: 'Pembayaran', to: '/#pembayaran', sectionId: 'pembayaran' },
+  { label: 'Pembayaran', to: '/pembayaran' },
   { label: 'Tentang', to: '/#tentang', sectionId: 'tentang' },
 ];
 export const Navbar: React.FC<NavbarProps> = () => {
@@ -27,9 +27,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const [activeKey, setActiveKey] = useState<string>('/');
 
   // Sinkronkan status aktif dengan URL atau hash saat ini
-  // Sinkronkan status aktif dengan URL atau hash saat ini
   useEffect(() => {
-    if (location.pathname === '/jurusan' || location.pathname === '/kontak') {
+    if (
+      location.pathname === '/jurusan' ||
+      location.pathname === '/informasi' ||
+      location.pathname === '/pembayaran' ||
+      location.pathname === '/kontak'
+    ) {
       setActiveKey(location.pathname);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (location.hash) {
@@ -44,7 +48,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
       setActiveKey('/');
     }
   }, [location]);
-
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     item: NavItem

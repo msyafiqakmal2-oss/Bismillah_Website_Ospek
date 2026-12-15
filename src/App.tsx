@@ -16,6 +16,8 @@ import { LightboxModal } from './components/LightboxModal';
 import { JurusanPage } from './pages/JurusanPage';
 import { KontakPage } from './pages/KontakPage';
 import { KeyholeIntro } from './components/KeyholeIntro';
+import { InformasiPage } from './pages/InformasiPage';
+import { PembayaranPage } from './pages/PembayaranPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -253,6 +255,8 @@ export const App: React.FC = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/jurusan" element={<JurusanPage />} />
         <Route path="/kontak" element={<KontakPage />} />
+        <Route path="/informasi" element={<InformasiPage />} />
+        <Route path="/pembayaran" element={<PembayaranPage />} />
       </Routes>
     </BrowserRouter>
   );
