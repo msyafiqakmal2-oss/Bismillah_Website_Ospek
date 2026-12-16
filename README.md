@@ -15,6 +15,7 @@ Website resmi identitas angkatan **WUSTQO (Al-‘Urwah Al-Wutsqā) — OSPEK UNI
    - `pilar-3-worth.jpg` (Slide Pilar 3: WORTH)
    - `palet-warna.jpg` (Slide Palet Warna)
    - `tipografi-font.jpg` (Slide Tipografi Font)
+   
 3. Buka terminal di dalam folder proyek lalu jalankan:
    ```bash
    npm install
