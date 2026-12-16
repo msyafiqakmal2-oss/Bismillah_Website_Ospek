@@ -5,6 +5,7 @@ Website resmi identitas angkatan **WUSTQO (Al-‘Urwah Al-Wutsqā) — OSPEK UNI
 ## Cara Menjalankan Proyek
 
 1. Ekstrak folder ZIP ini.
+
 2. Masukkan 9 gambar desain WUSTQO ke dalam folder `public/images/` dengan nama file berikut:
    - `logo-wustqo.jpg` (Kaligrafi الْوُثْقَى OSPEK 27)
    - `hero-ospek-2027.jpg` (Sampul OSPEK UNIDA 2027)
